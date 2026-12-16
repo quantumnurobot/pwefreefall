@@ -5,6 +5,7 @@ One-step local setup and build for Freefall for Windows.
 [CmdletBinding()]
 param(
     [switch]$CreateShortcut,
+    [switch]$StartWithWindows,
     [switch]$SkipBuild
 )
 
@@ -55,15 +56,29 @@ Write-Host "==> Running freefall doctor..."
 
 if ($CreateShortcut) {
     $desktop = [Environment]::GetFolderPath('Desktop')
-    $lnkPath = Join-Path $desktop 'Freefall.lnk'
+    $lnkPath = Join-Path $desktop 'Eugenius.lnk'
     $cmdPath = Join-Path $Root 'Freefall.cmd'
     $wsh = New-Object -ComObject WScript.Shell
     $sc = $wsh.CreateShortcut($lnkPath)
     $sc.TargetPath = $cmdPath
     $sc.WorkingDirectory = $Root
-    $sc.Description = 'Freefall for Windows — Voice + Screen AI Agent'
+    $sc.Description = 'Eugenius — PWE voice + screen AI agent'
     $sc.Save()
     Write-Host "==> Created Desktop shortcut: $lnkPath" -ForegroundColor Green
+}
+
+if ($StartWithWindows) {
+    # A shortcut in the user's Startup folder: Eugenius opens at sign-in, in
+    # its tray, starting in the safe Dry-run mode. Delete it to stop.
+    $startup = [Environment]::GetFolderPath('Startup')
+    $wsh = New-Object -ComObject WScript.Shell
+    $sc = $wsh.CreateShortcut((Join-Path $startup 'Eugenius.lnk'))
+    $sc.TargetPath = Join-Path $Root 'Freefall.cmd'
+    $sc.WorkingDirectory = $Root
+    $sc.WindowStyle = 7
+    $sc.Description = 'Eugenius — start at sign-in'
+    $sc.Save()
+    Write-Host "==> Eugenius will start when you sign in to Windows ($startup\Eugenius.lnk)" -ForegroundColor Green
 }
 
 Write-Host "`nDone! Launch the desktop app by double-clicking Freefall.cmd or running:" -ForegroundColor Green

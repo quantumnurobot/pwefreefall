@@ -23,8 +23,13 @@ VK_F9 = 0x78
 VK_CONTROL = 0x11
 VK_MENU = 0x12
 VK_SHIFT = 0x10
+VK_OEM_2 = 0xBF  # the "/ ?" key on US keyboards
 
 HOTKEY_SPECS: dict[str, tuple[int, int, tuple[int, ...]]] = {
+    # Eugenius default, the owner's choice: hold Shift+? to talk. While the app
+    # runs, Windows hands this key to Eugenius, so "?" can't be typed elsewhere;
+    # pick another hotkey in Settings to get "?" back.
+    "Shift+?": (MOD_SHIFT, VK_OEM_2, (VK_SHIFT, VK_OEM_2)),
     "Ctrl+Alt+Space": (MOD_CONTROL | MOD_ALT, VK_SPACE, (VK_CONTROL, VK_MENU, VK_SPACE)),
     "Alt+Space": (MOD_ALT, VK_SPACE, (VK_MENU, VK_SPACE)),
     "F9": (0, VK_F9, (VK_F9,)),

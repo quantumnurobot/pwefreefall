@@ -15,7 +15,7 @@ import pytest
 from ws_test_server import socket_dir, ws_connection
 
 from freefall import draw
-from freefall.brain.prompt import DRAW_SECTION, DRAW_VISIBLE_NOTE, GUIDE_PROMPT, GUIDE_PROMPT_V1, system_prompt
+from freefall.brain.prompt import DRAW_SECTION, DRAW_VISIBLE_NOTE, GUIDE_PROMPT, GUIDE_PROMPT_V1, PWE_SKILLS, system_prompt
 from freefall.commands import (
     ELEMENT_REF_VERBS,
     GUIDE_VERBS,
@@ -281,8 +281,8 @@ def test_repeated_draw_feedback_is_dropped():
 def test_prompts_offer_drawing_only_to_clients_that_draw():
     assert DRAW_SECTION in system_prompt() and DRAW_SECTION not in system_prompt(draw=False)
     guide = system_prompt(guide=True, platform="macos")
-    assert guide == GUIDE_PROMPT and 'answer "text"' in guide and "Start with answer" in guide
-    assert system_prompt(guide=True, draw=False, platform="macos") == GUIDE_PROMPT_V1
+    assert guide == GUIDE_PROMPT + PWE_SKILLS and 'answer "text"' in guide and "Start with answer" in guide
+    assert system_prompt(guide=True, draw=False, platform="macos") == GUIDE_PROMPT_V1 + PWE_SKILLS
     win_guide = system_prompt(guide=True, platform="windows")
     assert "Windows computer" in win_guide and 'answer "text"' in win_guide and "Start with answer" in win_guide
     assert DRAW_VISIBLE_NOTE in system_prompt(draw_visible=True) and DRAW_VISIBLE_NOTE not in system_prompt()

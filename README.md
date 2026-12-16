@@ -1,8 +1,18 @@
-# PWE Freefall (Windows)
+# Eugenius (PWE Freefall for Windows)
 
 PWE's copy of [FelixJiashengFu/freefall-windows](https://github.com/FelixJiashengFu/freefall-windows), itself a Windows port of [walidboulanouar/freefall](https://github.com/walidboulanouar/freefall). Both are MIT-licensed; the original [LICENSE](LICENSE) and copyright notice are kept unchanged. All credit for the code goes to the original authors.
 
-To use it in English, open Settings in the app and pick **English (en)** (it starts in Chinese).
+The app is called **Eugenius** and opens in English. It works over every app on your PC: hold **Shift+?** anywhere to talk (while Eugenius runs, Windows hands that key to it, so "?" can't be typed elsewhere; pick another hotkey in Settings if you need it). Press **Esc twice** to stop everything.
+
+Install (PowerShell, in this folder):
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\scripts\install-windows.ps1 -CreateShortcut -StartWithWindows
+```
+
+`-StartWithWindows` opens Eugenius every time you sign in (delete `Eugenius.lnk` from your Startup folder to stop that).
+
+PWE commands (the PWE Terminal tab must be in front): say **"open PWE terminal"**, or **"PWE"** followed by a terminal command, such as "PWE top pick", "PWE five minute chart", "PWE start auto", "PWE buy" (practice only), "PWE skydive" or "PWE help". Claude also gets memecoin know-how (rug, liquidity, holder and developer checks); it describes and checks, and never tells you to buy or sell.
 
 ---
 

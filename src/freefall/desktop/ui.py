@@ -389,7 +389,7 @@ class SettingsDialog(QtWidgets.QDialog):
         self._settings.stt_language = str(self._stt_lang.currentData() or "")
         self._settings.ollama_base_url = self._ollama_url.text().strip() or "http://127.0.0.1:11434/v1"
         self._settings.lmstudio_base_url = self._lmstudio_url.text().strip() or "http://127.0.0.1:1234/v1"
-        self._settings.hotkey = str(self._hotkey_combo.currentData() or "Ctrl+Alt+Space")
+        self._settings.hotkey = str(self._hotkey_combo.currentData() or "Shift+?")
         self._settings.port = int(self._port_spin.value())
         self._settings.always_on_top = self._top_chk.isChecked()
 
@@ -447,7 +447,7 @@ class MainWindow(QtWidgets.QWidget):
 
         # Header
         hdr = QtWidgets.QHBoxLayout()
-        self._title_lbl = QtWidgets.QLabel("Freefall")
+        self._title_lbl = QtWidgets.QLabel("Eugenius")
         self._title_lbl.setStyleSheet("font-size: 15px; font-weight: 700; color: #f8fafc;")
         self._brain_pill = QtWidgets.QLabel("●")
         self._brain_pill.setStyleSheet(

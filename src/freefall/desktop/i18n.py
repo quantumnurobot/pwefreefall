@@ -4,7 +4,7 @@ from __future__ import annotations
 
 STRINGS: dict[str, dict[str, str]] = {
     "zh": {
-        "app_title": "Freefall for Windows",
+        "app_title": "Eugenius",
         "brain_starting": "Brain 启动中…",
         "brain_ready": "Brain 就绪",
         "brain_error": "Brain 异常",
@@ -39,25 +39,25 @@ STRINGS: dict[str, dict[str, str]] = {
         "lang_btn": "EN",
         "tray_show": "显示主窗口",
         "tray_clear": "清除屏幕标注",
-        "tray_quit": "退出 Freefall",
+        "tray_quit": "退出 Eugenius",
         "confirm_title": "高风险操作确认",
         "confirm_approve": "允许执行",
         "confirm_deny": "拒绝",
         "confirm_countdown": "剩余 {sec} 秒自动拒绝",
         "drive_consent_title": "启用 Drive 真实键鼠接管模式？",
         "drive_consent_body": (
-            "在 Drive 模式下，Freefall 会通过 Windows SendInput 真实移动鼠标、点击并输入文字。\n\n"
+            "在 Drive 模式下，Eugenius 会通过 Windows SendInput 真实移动鼠标、点击并输入文字。\n\n"
             "• 安全护栏：按住任意修饰键时拒绝注入；你动鼠标或打字会立即打断本批操作。\n"
             "• 紧急停止：连续按两次 Esc（1 秒内）立即停止一切操作并释放所有按住的按键。\n"
             "• Windows 权限提示：若当前焦点位于以管理员身份运行的窗口，低权限全局钩子收不到 Esc 急停，"
             "请先点击普通窗口或关闭终端。\n\n"
-            "确认允许 Freefall 在此模式接管键鼠吗？"
+            "确认允许 Eugenius 在此模式接管键鼠吗？"
         ),
         "drive_consent_accept": "我已了解并允许 Drive 模式",
         "drive_consent_cancel": "保持当前安全模式",
-        "onboarding_title": "欢迎使用 Freefall for Windows",
+        "onboarding_title": "欢迎使用 Eugenius",
         "onboarding_body": (
-            "Freefall 是一款开源语音 + 屏幕 AI 助手（基于 MIT 协议由 walidboulanouar/freefall 适配 Windows 11）。\n\n"
+            "Eugenius 是一款开源语音 + 屏幕 AI 助手（基于 MIT 协议由 walidboulanouar/freefall 适配 Windows 11）。\n\n"
             "隐私与数据流说明：\n"
             "• 默认以 Dry-run 模式启动，不会点击或修改你的应用。\n"
             "• 运行期间会把共享画面（全屏或 Private 单应用窗口）、界面无障碍文本（自动排除密码框）及按住说话的语音，"
@@ -68,7 +68,7 @@ STRINGS: dict[str, dict[str, str]] = {
         ),
         "onboarding_demo": "先用离线 Demo 体验（无需 Key）",
         "onboarding_config": "去配置模型与 API Key",
-        "settings_title": "Freefall 设置",
+        "settings_title": "Eugenius 设置",
         "tab_models": "模型与语音",
         "tab_keys": "API 密钥 (DPAPI)",
         "tab_general": "快捷键与系统",
@@ -93,7 +93,7 @@ STRINGS: dict[str, dict[str, str]] = {
         "log_mic_err": "麦克风不可用: {err}",
     },
     "en": {
-        "app_title": "Freefall for Windows",
+        "app_title": "Eugenius",
         "brain_starting": "Starting Brain…",
         "brain_ready": "Brain Ready",
         "brain_error": "Brain Error",
@@ -115,7 +115,7 @@ STRINGS: dict[str, dict[str, str]] = {
         "pick_window": "Select target app…",
         "no_windows": "No visible windows found",
         "need_private_app": "Background mode requires selecting a target app (Private mode).",
-        "input_placeholder": "Ask Freefall (e.g. show me a dry run or open Notepad)…",
+        "input_placeholder": "Ask Eugenius (e.g. show me a dry run or open Notepad)…",
         "run_btn": "Run",
         "ptt_hold": "Hold to Talk ({hotkey})",
         "ptt_recording": "Recording… release to send",
@@ -128,25 +128,25 @@ STRINGS: dict[str, dict[str, str]] = {
         "lang_btn": "中文",
         "tray_show": "Show Window",
         "tray_clear": "Clear Overlay",
-        "tray_quit": "Quit Freefall",
+        "tray_quit": "Quit Eugenius",
         "confirm_title": "Action Confirmation",
         "confirm_approve": "Approve",
         "confirm_deny": "Deny",
         "confirm_countdown": "Auto-deny in {sec}s",
         "drive_consent_title": "Enable Drive Mode (Real Input)?",
         "drive_consent_body": (
-            "In Drive mode, Freefall sends real mouse clicks and keystrokes via Windows SendInput.\n\n"
+            "In Drive mode, Eugenius sends real mouse clicks and keystrokes via Windows SendInput.\n\n"
             "• Safety guard: refused while a modifier key is held; your mouse/typing interrupts the batch.\n"
             "• Emergency stop: press Esc twice within 1 second to stop everything and release held keys.\n"
             "• Admin-window caveat: if an elevated (Administrator) window has focus, standard hooks cannot "
             "receive Esc×2 — click a normal window or close the host terminal.\n\n"
-            "Allow Freefall to operate real mouse and keyboard in Drive mode?"
+            "Allow Eugenius to operate real mouse and keyboard in Drive mode?"
         ),
         "drive_consent_accept": "I Understand — Enable Drive",
         "drive_consent_cancel": "Keep Safe Mode",
-        "onboarding_title": "Welcome to Freefall for Windows",
+        "onboarding_title": "Welcome to Eugenius",
         "onboarding_body": (
-            "Freefall is an open-source voice + screen AI agent (adapted for Windows 10/11 under MIT from "
+            "Eugenius is an open-source voice + screen AI agent (adapted for Windows 10/11 under MIT from "
             "walidboulanouar/freefall).\n\n"
             "Privacy & Safety Disclosure:\n"
             "• Starts in Dry-run mode by default — nothing is clicked or typed.\n"
@@ -158,7 +158,7 @@ STRINGS: dict[str, dict[str, str]] = {
         ),
         "onboarding_demo": "Start Offline Demo (No Key)",
         "onboarding_config": "Configure Model & API Key",
-        "settings_title": "Freefall Settings",
+        "settings_title": "Eugenius Settings",
         "tab_models": "Model & Voice",
         "tab_keys": "API Keys (DPAPI)",
         "tab_general": "Hotkey & System",

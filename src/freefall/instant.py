@@ -13,6 +13,15 @@
                                   (a little more: half of it)
     another page | one more page -> the same scroll again within 15 s, else one page down
 
+PWE Terminal (Eugenius, PWE's own commands; the terminal must be the open
+browser tab, and trades stay practice-only because the terminal refuses
+voice trades on a real wallet):
+    open pwe terminal          -> open Edge on the PWE Terminal address
+    pwe <words>                -> press "/" in the terminal, type the words, Enter:
+                                  the terminal's own voice-command parser runs them
+                                  ("pwe top pick", "pwe five minute chart",
+                                  "pwe start auto", "pwe buy", "pwe skydive", "pwe help")
+
 A match becomes ordinary command lines. The session runs them through the
 safety gate and its mode (dry-run, background, drive) exactly like lines a
 model wrote. Anything else, including a phrase that only looks like one of
@@ -38,6 +47,8 @@ MAX_NOTCHES = 30
 MAX_OPEN_CHARS = 60
 PAGE_FRACTION = 0.85  # a page: this much of the frame height, so a little context stays
 MAX_PAGES = 10
+PWE_URL = "https://quantumnurobot.github.io/rea/"
+MAX_PWE_CHARS = 120
 
 # Words that make a phrase a task for the model rather than an instant command.
 _TASKY = re.compile(
@@ -45,7 +56,13 @@ _TASKY = re.compile(
 )
 _ARTICLE = re.compile(r"^(a|an|the|my|some|this|that|new)\b", re.I)
 _OPEN_NAME = re.compile(r"^[\w .'&+~/-]+$")
-_POLITE = re.compile(r"^(?:please\s+|hey\s+freefall[,\s]+|freefall[,\s]+|can you\s+|could you\s+)+", re.I)
+_POLITE = re.compile(
+    r"^(?:please\s+|hey\s+(?:freefall|eugenius)[,\s]+|(?:freefall|eugenius)[,\s]+|can you\s+|could you\s+)+", re.I
+)
+# "PWE" as speech-to-text writes it: PWE, P.W.E., P W E, pee wee.
+_PWE_WORD = r"(?:pwe|p\.?\s?w\.?\s?e\.?|pee\s?wee)"
+_PWE_OPEN = re.compile(rf"^(?:open|start|launch|show)\s+(?:the\s+|my\s+)?{_PWE_WORD}(?:\s+terminal)?$", re.I)
+_PWE = re.compile(rf"^{_PWE_WORD}(?=[\s,.:;-]|$)[\s,.:;-]*(.*)$", re.I)
 _SCROLL = re.compile(
     r"^scroll\s+(up|down)(?:\s+(?:by\s+)?(\d{1,3})(?:\s+(?:times|notches|steps|lines))?|\s+(a\s+(?:little\s+)?bit|a\s+little|a\s+lot|more))?$",
     re.I,
@@ -75,7 +92,7 @@ class InstantError(ValueError):
 
 @dataclass(frozen=True)
 class Intent:
-    kind: str  # open | scroll | press | click | type | repeat
+    kind: str  # open | scroll | press | click | type | repeat | pwe | pwe_open
     text: str = ""  # open: the name; type: the text
     keys: tuple[str, ...] = ()
     dx: int = 0
@@ -124,6 +141,17 @@ def match(
     verb, _, rest = s.partition(" ")
     verb = verb.lower()
     rest = rest.strip()
+
+    if _PWE_OPEN.match(s):
+        return Intent("pwe_open")
+    m = _PWE.match(s)
+    if m:
+        words = m.group(1).strip().rstrip(" .!")
+        if not words or words.lower() in {"terminal", "open", "open terminal", "open the terminal"}:
+            return Intent("pwe_open")
+        if len(words) > MAX_PWE_CHARS or not words.isprintable():
+            return None
+        return Intent("pwe", text=words)
 
     if verb == "type" and rest:
         q = _quoted(rest)
@@ -263,6 +291,11 @@ def plan(intent: Intent, width: int, height: int, pointer: tuple[int, int] | Non
         return ["type " + quote(intent.text)]
     if k == "open":
         return ["open " + quote(intent.text)]
+    if k == "pwe_open":
+        return ['open "edge"', "wait 2500", "press control+l", "type " + quote(PWE_URL), "press enter"]
+    if k == "pwe":
+        # "/" opens the terminal's command box; Enter runs the words there.
+        return ["press /", "wait 250", "type " + quote(intent.text), "press enter"]
     if k == "click":
         if pointer is None:
             raise InstantError(

@@ -100,7 +100,7 @@ class DesktopController(QtCore.QObject):
 
         self.client.session_created.connect(self._on_session_created)
         self.client.label_updated.connect(lambda lbl: self.window.append_log(f"• {lbl}", "info"))
-        self.client.said.connect(lambda txt: self.window.append_log(f"Freefall: {txt}", "say"))
+        self.client.said.connect(lambda txt: self.window.append_log(f"Eugenius: {txt}", "say"))
         self.client.command_results.connect(self._on_command_results)
         self.client.confirm_requested.connect(self._on_confirm_requested)
         self.client.overlay_draw.connect(self.overlay.add_draw)

@@ -4,12 +4,12 @@ from __future__ import annotations
 
 import json
 import locale
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
 from .secrets import app_data_dir
 
-VALID_HOTKEYS = ("Ctrl+Alt+Space", "Alt+Space", "F9", "Ctrl+Shift+Space")
+VALID_HOTKEYS = ("Shift+?", "Ctrl+Alt+Space", "Alt+Space", "F9", "Ctrl+Shift+Space")
 
 PROVIDER_PRESETS: list[tuple[str, str]] = [
     ("fake:demo", "Demo (离线演示 / No API Key)"),
@@ -26,7 +26,7 @@ PROVIDER_PRESETS: list[tuple[str, str]] = [
 
 def default_language() -> str:
     loc = (locale.getlocale()[0] or "").lower()
-    return "zh" if "zh" in loc or "chinese" in loc else "zh"
+    return "zh" if "zh" in loc or "chinese" in loc else "en"
 
 
 def default_settings_path() -> Path:
@@ -35,14 +35,14 @@ def default_settings_path() -> Path:
 
 @dataclass
 class DesktopSettings:
-    language: str = "zh"
+    language: str = field(default_factory=default_language)
     provider: str = "fake:demo"
     decider: str = "local"
     stt: str = "openai:gpt-4o-mini-transcribe"
     stt_language: str = ""
     ollama_base_url: str = "http://127.0.0.1:11434/v1"
     lmstudio_base_url: str = "http://127.0.0.1:1234/v1"
-    hotkey: str = "Ctrl+Alt+Space"
+    hotkey: str = "Shift+?"  # Eugenius: the user chose it, knowing it takes over typing "?"
     port: int = 8765
     always_on_top: bool = True
     compact: bool = False

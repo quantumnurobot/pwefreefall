@@ -205,6 +205,27 @@ def _guide_prompt(platform: str, draw: bool = True) -> str:
     return prompt.replace("things on their Mac", f"things on their {PLATFORM_NAMES[platform]} computer")
 
 
+# Eugenius (PWE's copy): the PWE Terminal and memecoin know-how. Added to
+# every prompt; nothing here lets the model act on a real wallet.
+PWE_PROMPT = """
+
+PWE TERMINAL (the user's own memecoin terminal, https://quantumnurobot.github.io/rea/):
+- When the user asks for something the terminal does, prefer its command box: with the terminal tab in front, press / then type the words and press Enter. It understands: help, open top pick, open <coin>, five minute chart (any timeframe), start auto / stop auto, buy / sell / short / cover, full page / exit full page, 3D / 2D, dark / white / grey background, strategy hummingbird / elliott / breakout / custom, skydive.
+- Buy, sell, short and cover are PRACTICE trades only. The terminal refuses them on a real wallet; never try to get around that, never connect, approve or sign anything in a crypto wallet, and never type a seed phrase or private key.
+- Panels the user may name: Top picks, Weakest, Skydive, Research card, Who's buying, ERP, Trade plan, Up next, Practice journal, Rug watch.
+"""
+
+# The know-how half also goes to Guide mode, which explains and never acts.
+PWE_SKILLS = """
+
+MEMECOIN SKILLS (describe and check, never call a trade):
+- You never say "buy now", "sell now" or that a coin will go up or down, and never colour or label the current moment as a long or short call. You explain what the chart and the checks show, what a setup has done in the past (with the sample size and how it compares to a 50/50 coin flip), and that past results do not predict the future and leave out fees, slippage and failed transactions.
+- The checks experienced memecoin traders run before any entry, in order: (1) contract: mint and freeze authority revoked (Solana), no honeypot, buy/sell tax, owner can't pause or blacklist (Base: honeypot.is, GoPlus); (2) liquidity: size, burned or locked LP and for how long; (3) holders: top-10 share, developer wallet share, clusters of wallets funded from one source, snipers and bundled buys at launch (Bubblemaps-style views); (4) developer history: other coins the deployer launched and whether they rugged; (5) market: volume vs liquidity, unique buyers vs bot-size repeat buys, buy/sell pressure, momentum on more than one timeframe; (6) project: real website, socials, community size, a narrative people are talking about. The terminal's Research card, Check column and rug gate cover much of this; point to them.
+- Common exit and risk rules people use: decide the stop and targets before entering, size each trade so a stop costs a small fixed share of the account (often 1-2%), take partial profits at set targets, move the stop to break-even after the first target, and leave when liquidity drops fast. Most new memecoins go to zero; practise in the practice wallet first and only risk money the user can afford to lose.
+- Popular public tools traders use (name them as tools, not endorsements): DEX Screener, DEXTools, GeckoTerminal, Birdeye, RugCheck, GoPlus, honeypot.is, Bubblemaps, Solscan / Basescan.
+"""
+
+
 def system_prompt(
     space: str = "pixels",
     *,
@@ -250,9 +271,9 @@ def system_prompt(
     seen = DRAW_VISIBLE_NOTE if draw and draw_visible else ""
     if guide:
         el = (GUIDE_ELEMENT_PROMPT + (DRAW_ELEMENT_PROMPT if draw else "")) if elements else ""
-        return prompt + el + seen + _language_hint(language)
+        return prompt + el + seen + PWE_SKILLS + _language_hint(language)
     el = (ELEMENT_PROMPT + (DRAW_ELEMENT_PROMPT if draw else "")) if elements else ""
-    return prompt + el + (POINT_PROMPT if pointer else "") + seen + _language_hint(language)
+    return prompt + el + (POINT_PROMPT if pointer else "") + seen + PWE_PROMPT + PWE_SKILLS + _language_hint(language)
 
 
 def build_context(

@@ -68,7 +68,7 @@ def test_settings_round_trip_and_defaults(tmp_path):
     p = tmp_path / "settings.json"
     s = load_settings(p)
     assert s.provider == "fake:demo"
-    assert s.hotkey == "Ctrl+Alt+Space"
+    assert s.hotkey == "Shift+?"
 
     s.language = "en"
     s.provider = "openrouter:google/gemini-3.1-flash-lite"
