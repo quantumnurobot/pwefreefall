@@ -17,7 +17,7 @@ PWE Terminal (Eugenius, PWE's own commands; the terminal must be the open
 browser tab, and trades stay practice-only because the terminal refuses
 voice trades on a real wallet):
     open pwe terminal          -> open Edge on the PWE Terminal address
-    pwe <words>                -> press "/" in the terminal, type the words, Enter:
+    pwe <words>                -> press Ctrl+/ in the terminal, type the words, Enter:
                                   the terminal's own voice-command parser runs them
                                   ("pwe top pick", "pwe five minute chart",
                                   "pwe start auto", "pwe buy", "pwe skydive", "pwe help")
@@ -294,8 +294,8 @@ def plan(intent: Intent, width: int, height: int, pointer: tuple[int, int] | Non
     if k == "pwe_open":
         return ['open "edge"', "wait 2500", "press control+l", "type " + quote(PWE_URL), "press enter"]
     if k == "pwe":
-        # "/" opens the terminal's command box; Enter runs the words there.
-        return ["press /", "wait 250", "type " + quote(intent.text), "press enter"]
+        # Ctrl+/ opens the terminal's command box from anywhere on the page; Enter runs the words.
+        return ["press control+/", "wait 250", "type " + quote(intent.text), "press enter"]
     if k == "click":
         if pointer is None:
             raise InstantError(

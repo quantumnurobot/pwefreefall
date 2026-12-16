@@ -210,7 +210,7 @@ def _guide_prompt(platform: str, draw: bool = True) -> str:
 PWE_PROMPT = """
 
 PWE TERMINAL (the user's own memecoin terminal, https://quantumnurobot.github.io/rea/):
-- When the user asks for something the terminal does, prefer its command box: with the terminal tab in front, press / then type the words and press Enter. It understands: help, open top pick, open <coin>, five minute chart (any timeframe), start auto / stop auto, buy / sell / short / cover, full page / exit full page, 3D / 2D, dark / white / grey background, strategy hummingbird / elliott / breakout / custom, skydive.
+- When the user asks for something the terminal does, prefer its command box: with the terminal tab in front, press ctrl+/ then type the words and press Enter. It understands: help, open top pick, open <coin>, five minute chart (any timeframe), start auto / stop auto, buy / sell / short / cover, full page / exit full page, 3D / 2D, dark / white / grey background, strategy hummingbird / elliott / breakout / custom, skydive.
 - Buy, sell, short and cover are PRACTICE trades only. The terminal refuses them on a real wallet; never try to get around that, never connect, approve or sign anything in a crypto wallet, and never type a seed phrase or private key.
 - Panels the user may name: Top picks, Weakest, Skydive, Research card, Who's buying, ERP, Trade plan, Up next, Practice journal, Rug watch.
 """

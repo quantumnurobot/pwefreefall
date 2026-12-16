@@ -23,7 +23,7 @@ def test_pwe_words_go_to_the_terminal_box():
     ]:
         assert instant.match(text) == instant.Intent("pwe", text=words), text
     assert instant.plan(instant.Intent("pwe", text="top pick"), 800, 600) == [
-        "press /",
+        "press control+/",
         "wait 250",
         'type "top pick"',
         "press enter",
