@@ -1,3 +1,11 @@
+# PWE Freefall (Windows)
+
+PWE's copy of [FelixJiashengFu/freefall-windows](https://github.com/FelixJiashengFu/freefall-windows), itself a Windows port of [walidboulanouar/freefall](https://github.com/walidboulanouar/freefall). Both are MIT-licensed; the original [LICENSE](LICENSE) and copyright notice are kept unchanged. All credit for the code goes to the original authors.
+
+To use it in English, open Settings in the app and pick **English (en)** (it starts in Chinese).
+
+---
+
 # Freefall for Windows
 
 **Freefall for Windows** 是开源语音 + 屏幕 AI 助手（基于 MIT 协议由 [`walidboulanouar/freefall`](https://github.com/walidboulanouar/freefall) 深度适配 Windows 10/11）。支持自选模型（OpenRouter、OpenAI、Anthropic、Google Gemini、DeepSeek 或本地 Ollama / LM Studio，以及零密钥离线 Demo），集成了原生 Rust Windows 客户端（`Windows.Graphics.Capture` 采图、UI Automation、低级键盘/鼠标急停钩子）、**全屏点击穿透透明教学覆盖层**与 **PySide6 Windows 桌面伴侣应用**。
